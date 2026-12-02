@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Неоновый уворот</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-wrapper">
+    <header class="hud">
+      <div>Счёт: <strong id="score">0</strong></div>
+      <div>Рекорд: <strong id="best-score">0</strong></div>
+    </header>
+
+    <div class="canvas-box">
+      <canvas id="gameCanvas" width="480" height="640"></canvas>
+
+      <div id="overlay" class="overlay">
+        <h1 id="overlay-title">Неоновый уворот</h1>
+        <p id="overlay-text">
+          Двигайтесь мышью или стрелками / <kbd>A</kbd> <kbd>D</kbd>.<br />
+          Избегайте красных блоков, скорость растёт со временем.
+        </p>
+        <button id="start-btn" type="button">Начать игру</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
