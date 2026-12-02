@@ -3,446 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Неоновый уворот и проекты друзей</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      padding: 24px;
-      background: #0b0f19;
-      color: #f1f5f9;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-
-    .layout {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr minmax(300px, 480px) 320px;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .center-stage {
-      grid-column: 2;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .hud {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: #131b2e;
-      border: 1px solid #243252;
-      font-size: 1.05rem;
-    }
-
-    .canvas-box {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #38bdf8;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      background: #0f1626;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      gap: 16px;
-      background: rgba(11, 15, 25, 0.84);
-      backdrop-filter: blur(4px);
-    }
-
-    .overlay.hidden {
-      display: none;
-    }
-
-    .overlay h1 {
-      font-size: 1.9rem;
-      letter-spacing: 0.5px;
-      color: #38bdf8;
-    }
-
-    .overlay p {
-      line-height: 1.5;
-      color: #cbd5e1;
-      max-width: 34ch;
-    }
-
-    kbd {
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: #1e293b;
-      border: 1px solid #475569;
-      font-size: 0.9em;
-    }
-
-    button {
-      padding: 12px 28px;
-      border: none;
-      border-radius: 10px;
-      background: #38bdf8;
-      color: #082f49;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    button:hover {
-      background: #7dd3fc;
-      transform: translateY(-1px);
-    }
-
-    button:active {
-      transform: translateY(1px);
-    }
-
-    .right-column {
-      grid-column: 3;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .right-column h2 {
-      font-size: 1.15rem;
-      color: #38bdf8;
-      margin-bottom: 2px;
-    }
-
-    .card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #131b2e;
-      border: 1px solid #243252;
-    }
-
-    .author {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .url {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      word-break: break-all;
-      margin-top: 2px;
-    }
-
-    .btn {
-      flex-shrink: 0;
-      text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: #38bdf8;
-      color: #082f49;
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-
-    .btn:hover {
-      background: #7dd3fc;
-    }
-
-    @media (max-width: 980px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .center-stage,
-      .right-column {
-        grid-column: 1;
-        max-width: 480px;
-        width: 100%;
-        margin: 0 auto;
-      }
-    }
-  </style>
+  <title>Неоновый перехват и проекты друзей</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="layout">
     <main class="center-stage">
       <header class="hud">
         <div>Счёт: <strong id="score">0</strong></div>
+        <div>Комбо: <strong id="combo">x1</strong></div>
         <div>Рекорд: <strong id="best-score">0</strong></div>
       </header>
 
       <div class="canvas-box">
-        <canvas id="gameCanvas" width="480" height="640"></canvas>
+        <canvas id="gameCanvas" width="500" height="620"></canvas>
 
         <div id="overlay" class="overlay">
-          <h1 id="overlay-title">Неоновый уворот</h1>
+          <h1 id="overlay-title">Неоновый перехват</h1>
           <p id="overlay-text">
-            Двигайтесь мышью или стрелками / <kbd>A</kbd> <kbd>D</kbd>.<br />
-            Избегайте красных блоков, скорость растёт со временем.
+            Управляй мышью или клавишами <kbd>WASD</kbd> / <kbd>Стрелки</kbd>.<br />
+            Лови золотые ядра и уворачивайся от красных блоков!
           </p>
-          <button id="start-btn" type="button">Начать игру</button>
+          <button id="start-btn" type="button">Играть</button>
         </div>
       </div>
+
+      <section id="embed-box" class="embed-box hidden" aria-live="polite">
+        <div class="embed-bar">
+          <div class="embed-title" id="embed-title">Проект друга</div>
+          <div class="embed-actions">
+            <a id="embed-external" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">Новая вкладка</a>
+            <button id="close-embed" class="btn btn-ghost" type="button">Закрыть</button>
+          </div>
+        </div>
+        <iframe id="friend-frame" title="Встроенный проект друга" loading="lazy"></iframe>
+        <div class="embed-note">
+          Если сайт друга запрещает показ внутри рамки (X-Frame-Options), нажми «Новая вкладка» — твоя страница останется открытой.
+        </div>
+      </section>
     </main>
 
     <aside class="right-column">
       <h2>Проекты друзей</h2>
 
-      <div class="card">
+      <div class="card" data-url="https://overnightcamp.gamer.free" data-name="Ернур">
         <div>
           <div class="author">Ернур</div>
           <div class="url">https://overnightcamp.gamer.free</div>
         </div>
-        <a class="btn" href="https://overnightcamp.gamer.free" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button class="btn open-friend" type="button">Открыть</button>
       </div>
 
-      <div class="card">
+      <div class="card" data-url="https://nurzhanalpysbai.github.io/night-shift-horror/" data-name="Нуржан — Night Shift Horror">
         <div>
           <div class="author">Нуржан — Night Shift Horror</div>
           <div class="url">https://nurzhanalpysbai.github.io/night-shift-horror/</div>
         </div>
-        <a class="btn" href="https://nurzhanalpysbai.github.io/night-shift-horror/" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button class="btn open-friend" type="button">Открыть</button>
       </div>
 
-      <div class="card">
+      <div class="card" data-url="https://chess-online.gt.tc/" data-name="Касымхан — Chess Online">
         <div>
           <div class="author">Касымхан — Chess Online</div>
           <div class="url">https://chess-online.gt.tc/</div>
         </div>
-        <a class="btn" href="https://chess-online.gt.tc/" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button class="btn open-friend" type="button">Открыть</button>
       </div>
 
-      <div class="card">
+      <div class="card" data-url="https://umirzakansarbibi-jpg.github.io/voxelcraft-3-/" data-name="Ансарбибы — VoxelCraft 3">
         <div>
           <div class="author">Ансарбибы — VoxelCraft 3</div>
           <div class="url">https://umirzakansarbibi-jpg.github.io/voxelcraft-3-/</div>
         </div>
-        <a class="btn" href="https://umirzakansarbibi-jpg.github.io/voxelcraft-3-/" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button class="btn open-friend" type="button">Открыть</button>
       </div>
 
-      <div class="card">
+      <div class="card" data-url="https://dashbatyrkhan.infinityfree.me" data-name="Батырхан">
         <div>
           <div class="author">Батырхан</div>
           <div class="url">https://dashbatyrkhan.infinityfree.me</div>
         </div>
-        <a class="btn" href="https://dashbatyrkhan.infinityfree.me" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button class="btn open-friend" type="button">Открыть</button>
       </div>
 
-      <div class="card">
+      <div class="card" data-url="https://nygymetolla.github.io/nn/" data-name="Нурдаулет">
         <div>
           <div class="author">Нурдаулет</div>
           <div class="url">https://nygymetolla.github.io/nn/</div>
         </div>
-        <a class="btn" href="https://nygymetolla.github.io/nn/" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button class="btn open-friend" type="button">Открыть</button>
       </div>
 
-      <div class="card">
+      <div class="card" data-url="https://techstores.infinityfree.me/" data-name="Бердибек">
         <div>
           <div class="author">Бердибек</div>
           <div class="url">https://techstores.infinityfree.me/</div>
         </div>
-        <a class="btn" href="https://techstores.infinityfree.me/" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button class="btn open-friend" type="button">Открыть</button>
       </div>
 
-      <div class="card">
+      <div class="card" data-url="https://zhazihazel.github.io/formula1/" data-name="Жазира — Formula 1">
         <div>
           <div class="author">Жазира — Formula 1</div>
           <div class="url">https://zhazihazel.github.io/formula1/</div>
         </div>
-        <a class="btn" href="https://zhazihazel.github.io/formula1/" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button class="btn open-friend" type="button">Открыть</button>
       </div>
     </aside>
   </div>
 
-  <script>
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-
-    const scoreEl = document.getElementById("score");
-    const bestScoreEl = document.getElementById("best-score");
-    const overlay = document.getElementById("overlay");
-    const overlayTitle = document.getElementById("overlay-title");
-    const overlayText = document.getElementById("overlay-text");
-    const startBtn = document.getElementById("start-btn");
-
-    const BEST_KEY = "neon_dodge_best_score";
-    let bestScore = Number(localStorage.getItem(BEST_KEY) || 0);
-    bestScoreEl.textContent = bestScore;
-
-    const player = {
-      x: canvas.width / 2,
-      y: canvas.height - 64,
-      radius: 16,
-      speed: 380,
-    };
-
-    let obstacles = [];
-    let score = 0;
-    let elapsed = 0;
-    let spawnTimer = 0;
-    let isRunning = false;
-    let lastTime = 0;
-
-    const keys = { left: false, right: false };
-
-    function resetGame() {
-      player.x = canvas.width / 2;
-      obstacles = [];
-      score = 0;
-      elapsed = 0;
-      spawnTimer = 0;
-      scoreEl.textContent = "0";
-    }
-
-    function startGame() {
-      resetGame();
-      isRunning = true;
-      overlay.classList.add("hidden");
-      lastTime = performance.now();
-      requestAnimationFrame(loop);
-    }
-
-    function gameOver() {
-      isRunning = false;
-      if (score > bestScore) {
-        bestScore = score;
-        localStorage.setItem(BEST_KEY, String(bestScore));
-        bestScoreEl.textContent = bestScore;
-      }
-      overlayTitle.textContent = "Игра окончена";
-      overlayText.innerHTML = `Ваш счёт: <strong>${score}</strong><br />Рекорд: <strong>${bestScore}</strong>`;
-      startBtn.textContent = "Сыграть ещё";
-      overlay.classList.remove("hidden");
-    }
-
-    function spawnObstacle() {
-      const minWidth = 36;
-      const maxWidth = 110;
-      const width = minWidth + Math.random() * (maxWidth - minWidth);
-      const height = 22;
-      const x = Math.random() * (canvas.width - width);
-      const difficulty = 1 + elapsed * 0.045;
-      const speed = (170 + Math.random() * 90) * difficulty;
-
-      obstacles.push({ x, y: -height, width, height, speed });
-    }
-
-    function rectsCollideCircle(rx, ry, rw, rh, cx, cy, cr) {
-      const closestX = Math.max(rx, Math.min(cx, rx + rw));
-      const closestY = Math.max(ry, Math.min(cy, ry + rh));
-      const dx = cx - closestX;
-      const dy = cy - closestY;
-      return dx * dx + dy * dy < cr * cr;
-    }
-
-    function update(dt) {
-      elapsed += dt;
-      score = Math.floor(elapsed * 15);
-      scoreEl.textContent = score;
-
-      let moveDir = 0;
-      if (keys.left) moveDir -= 1;
-      if (keys.right) moveDir += 1;
-
-      player.x += moveDir * player.speed * dt;
-      player.x = Math.max(player.radius, Math.min(canvas.width - player.radius, player.x));
-
-      const spawnInterval = Math.max(0.26, 0.85 - elapsed * 0.015);
-      spawnTimer += dt;
-      if (spawnTimer >= spawnInterval) {
-        spawnTimer = 0;
-        spawnObstacle();
-      }
-
-      for (let i = obstacles.length - 1; i >= 0; i--) {
-        const obs = obstacles[i];
-        obs.y += obs.speed * dt;
-
-        if (rectsCollideCircle(obs.x, obs.y, obs.width, obs.height, player.x, player.y, player.radius)) {
-          gameOver();
-          return;
-        }
-
-        if (obs.y > canvas.height + obs.height) {
-          obstacles.splice(i, 1);
-        }
-      }
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x <= canvas.width; x += 40) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
-      for (let y = 0; y <= canvas.height; y += 40) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
-      }
-
-      ctx.save();
-      ctx.shadowColor = "#38bdf8";
-      ctx.shadowBlur = 16;
-      ctx.fillStyle = "#38bdf8";
-      ctx.beginPath();
-      ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      ctx.save();
-      ctx.shadowColor = "#fb7185";
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = "#fb7185";
-      for (const obs of obstacles) {
-        ctx.beginPath();
-        ctx.roundRect(obs.x, obs.y, obs.width, obs.height, 6);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    function loop(now) {
-      if (!isRunning) return;
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      update(dt);
-      draw();
-
-      if (isRunning) {
-        requestAnimationFrame(loop);
-      }
-    }
-
-    window.addEventListener
+  <script src="game.js"></script>
+</body>
+</html>
