@@ -3,30 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Неоновый уворот</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Неоновый уворот и проекты друзей</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 32px 16px;
+      background: #0b0f19;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    .column {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+      color: #38bdf8;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #131b2e;
+      border: 1px solid #243252;
+    }
+
+    .card--mine {
+      border-color: #38bdf8;
+      background: #142238;
+    }
+
+    .author {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .url {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+
+    .btn {
+      flex-shrink: 0;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #082f49;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background: #7dd3fc;
+    }
+  </style>
 </head>
 <body>
-  <main class="game-wrapper">
-    <header class="hud">
-      <div>Счёт: <strong id="score">0</strong></div>
-      <div>Рекорд: <strong id="best-score">0</strong></div>
-    </header>
+  <main class="column">
+    <h1>Игры и проекты</h1>
 
-    <div class="canvas-box">
-      <canvas id="gameCanvas" width="480" height="640"></canvas>
-
-      <div id="overlay" class="overlay">
-        <h1 id="overlay-title">Неоновый уворот</h1>
-        <p id="overlay-text">
-          Двигайтесь мышью или стрелками / <kbd>A</kbd> <kbd>D</kbd>.<br />
-          Избегайте красных блоков, скорость растёт со временем.
-        </p>
-        <button id="start-btn" type="button">Начать игру</button>
+    <div class="card card--mine">
+      <div>
+        <div class="author">Моя игра — Неоновый уворот</div>
+        <div class="url">sdad</div>
       </div>
+      <a class="btn" href="./dodge.html">Играть</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="author">Ернур</div>
+        <div class="url">https://overnightcamp.gamer.free</div>
+      </div>
+      <a class="btn" href="https://overnightcamp.gamer.free" target="_blank" rel="noopener noreferrer">Открыть</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="author">Нуржан — Night Shift Horror</div>
+        <div class="url">https://nurzhanalpysbai.github.io/night-shift-horror/</div>
+      </div>
+      <a class="btn" href="https://nurzhanalpysbai.github.io/night-shift-horror/" target="_blank" rel="noopener noreferrer">Открыть</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="author">Касымхан — Chess Online</div>
+        <div class="url">https://chess-online.gt.tc/</div>
+      </div>
+      <a class="btn" href="https://chess-online.gt.tc/" target="_blank" rel="noopener noreferrer">Открыть</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="author">Ансарбибы — VoxelCraft 3</div>
+        <div class="url">https://umirzakansarbibi-jpg.github.io/voxelcraft-3-/</div>
+      </div>
+      <a class="btn" href="https://umirzakansarbibi-jpg.github.io/voxelcraft-3-/" target="_blank" rel="noopener noreferrer">Открыть</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="author">Батырхан</div>
+        <div class="url">https://dashbatyrkhan.infinityfree.me</div>
+      </div>
+      <a class="btn" href="https://dashbatyrkhan.infinityfree.me" target="_blank" rel="noopener noreferrer">Открыть</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="author">Нурдаулет</div>
+        <div class="url">https://nygymetolla.github.io/nn/</div>
+      </div>
+      <a class="btn" href="https://nygymetolla.github.io/nn/" target="_blank" rel="noopener noreferrer">Открыть</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="author">Бердибек</div>
+        <div class="url">https://techstores.infinityfree.me/</div>
+      </div>
+      <a class="btn" href="https://techstores.infinityfree.me/" target="_blank" rel="noopener noreferrer">Открыть</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="author">Жазира — Formula 1</div>
+        <div class="url">https://zhazihazel.github.io/formula1/</div>
+      </div>
+      <a class="btn" href="https://zhazihazel.github.io/formula1/" target="_blank" rel="noopener noreferrer">Открыть</a>
     </div>
   </main>
-
-  <script src="game.js"></script>
 </body>
 </html>
